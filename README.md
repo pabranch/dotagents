@@ -8,6 +8,10 @@ This is **not a software project** — if `package.json`, `go.mod`, CI configs o
 similar build/test/lint/CI elements ever appear here, that claim no longer
 holds; stop and reassess this file.
 
+## Commits
+
+Git history is cheap to rewrite here, so commit any change to this repository as soon as it is made. Don't batch edits or leave them staged; a follow-up commit that fixes or reverts the previous one is fine. Do not push unless explicitly asked.
+
 ## Files
 
 - `setup.sh` — source for environment overrides (e.g. `LLAMA_ARG_MODELS_DIR`).

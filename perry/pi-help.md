@@ -11,6 +11,12 @@
   - Useful on auto-routers like `openrouter/auto` (capped at `500000`) to bound worst-case input cost and compact before narrower upstream models overflow.
   - Keep caps well above `reserveTokens` (16K) + `keepRecentTokens` (20K) + prompt overhead; overly tight caps cause compaction churn and prompt-cache misses.
 
+## Trust and asynchronous work
+
+- Project trust gates project settings and executable resources, not tool permissions. `AGENTS.md` and `CLAUDE.md` still load without trust; use OS isolation for untrusted work.
+- `pi-async` (`~/.agents/pi/bin/pi-async.mjs`, linked in `~/.local/bin`) wraps Pi RPC for non-interactive work. Its `prompt()` resolves on acceptance; `waitForSettled()` waits for completion. Suspending a TUI and using `bg` does not provide an interactive input channel.
+- OpenRouter auto-router pricing repairs: use the `openrouter-cost-fix` skill rather than manually patching extension rates or session totals.
+
 ## Local Slash Commands vs. Skills
 
 - **Skills** expand into model context and cost tokens. For zero-token local actions, write an extension in `~/.agents/pi/extensions/` using `pi.registerCommand()`.

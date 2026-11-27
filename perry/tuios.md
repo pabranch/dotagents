@@ -1,6 +1,8 @@
 # tuios preferences
 
-> **Read when:** opening or rearranging supporting panes in tuios.
+> **Read when:** opening, rearranging, configuring, or troubleshooting tuios.
 
 - Place supporting work (servers, logs, tests, or other agents) in a horizontal split directly below the current agent pane.
 - When rearranging an existing supporting pane, preserve its running process and unrelated panes. Confirm the final placement and return focus to the agent pane.
+
+For lessons learned, config gotchas, and tips when preferences alone aren't enough, read `tuios-help.md`.

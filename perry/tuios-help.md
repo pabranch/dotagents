@@ -20,3 +20,9 @@
 - Switch directly (no prefix chord): `alt+1`–`9`
 - Move focused pane and follow: `alt+shift+1`–`9`
 - Send focused pane without following: `ctrl+alt+1`–`9`
+
+## Agent workflow and runtime
+
+- **This Mac's daemon socket:** `XDG_RUNTIME_DIR` is `~/.tuios-runtime`; `~/.bashrc` sets it for new shells. If an agent's environment doesn't inherit it, prefix tuios commands with `XDG_RUNTIME_DIR="$HOME/.tuios-runtime"` so they reach the existing daemon instead of probing the old `/tmp` socket.
+- **Restart impact:** `tuios restart-server` stops every running program in every pane. Sessions return with fresh shells, not resumed processes; Pi conversations may need explicit resuming. Preview with `tuios restart-server --dry-run`.
+- **Isolated Pi work:** from the target Git repo, `tuios worktree new BRANCH --agent pi --detach` creates an isolated worktree/session without attaching. Without `--detach`, it attaches to the new session and the command remains active with the agent.

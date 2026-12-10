@@ -17,6 +17,11 @@
 - `pi-async` (`~/.agents/pi/bin/pi-async.mjs`, linked in `~/.local/bin`) wraps Pi RPC for non-interactive work. Its `prompt()` resolves on acceptance; `waitForSettled()` waits for completion. Suspending a TUI and using `bg` does not provide an interactive input channel.
 - OpenRouter auto-router pricing repairs: use the `openrouter-cost-fix` skill rather than manually patching extension rates or session totals.
 
+## Chrome DevTools MCP
+
+- `pi mcp list` checks the MCP server connection, not access to the regular Chrome window.
+- For tab inventories, filter `list_pages` inside codemode before returning results: prefer titles only, or strip query strings and fragments if links are needed. Raw sign-in URLs can contain account hints and OAuth parameters.
+
 ## Local Slash Commands vs. Skills
 
 - **Skills** expand into model context and cost tokens. For zero-token local actions, write an extension in `~/.agents/pi/extensions/` using `pi.registerCommand()`.

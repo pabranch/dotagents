@@ -11,6 +11,10 @@
   - Useful on auto-routers like `openrouter/auto` (capped at `500000`) to bound worst-case input cost and compact before narrower upstream models overflow.
   - Keep caps well above `reserveTokens` (16K) + `keepRecentTokens` (20K) + prompt overhead; overly tight caps cause compaction churn and prompt-cache misses.
 
+## Tool output
+
+- For minified assets, use bounded matches such as `rg -o '.{0,80}needle.{0,120}' bundle.js | head -20`. Ordinary grep output (even with a line limit) can return an entire one-line bundle.
+
 ## Trust and asynchronous work
 
 - Project trust gates project settings and executable resources, not tool permissions. `AGENTS.md` and `CLAUDE.md` still load without trust; use OS isolation for untrusted work.

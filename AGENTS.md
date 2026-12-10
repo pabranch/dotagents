@@ -9,6 +9,8 @@ The `~/.agents` directory contains agent-configuration settings. Cross-agent by 
 
 ## Git
 
+- **Dotfiles:** Before inspecting or committing home-directory config (including Pi config and LaunchAgents), check for `~/.config/dotfiles/git/`. If present, read `perry/work-dotfiles.md` and use the work repo, not `~/.cfg`.
+
 - Commit your related changes after verification by default; leave unrelated or pre-existing changes untouched. Clean up history later if needed.
 - **Never push unless explicitly told.** Plain `git push` by default; `git fp` (force-with-lease) only when a force-push is needed.
 

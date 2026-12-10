@@ -17,7 +17,7 @@ The `~/.agents` directory contains agent-configuration settings. Cross-agent by 
 - `AGENTS.md` — this file; agent directives & pointers
 - `README.md` — directions specific to working in the `~/.agents` Git repo
 - `PERRY.md` — user preferences
-- `~/.agents/perry/*.md` — topic files (`tooling.md`, `mise.md`, `atuin.md`, `tuios.md`, `pi.md`, `git.md`, `testing.md`, `dotfiles.md`, `work-dotfiles.md`, `principles.md`, `workmux.md`). Read the ones matching the task; each states its own `Read when` trigger (and points to `<tool>-help.md` when one exists). Shell/command-history questions → `atuin.md`.
+- `~/.agents/perry/*.md` — topic files (`tooling.md`, `mise.md`, `atuin.md`, `tuios.md`, `pi.md`, `git.md`, `testing.md`, `dotfiles.md`, `work-dotfiles.md`, `principles.md`, `workmux.md`, `glances.md`). Read the ones matching the task; each states its own `Read when` trigger (and points to `<tool>-help.md` when one exists). Shell/command-history questions → `atuin.md`.
 - Secrets: always inject with `fnox exec`, never mise `[env]`; details in `perry/mise.md`.
 
 ## Handoff files

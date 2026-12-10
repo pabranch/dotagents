@@ -26,4 +26,5 @@ Before removing an application's private copies of these tools (e.g., in `~/.con
 - Shell history, captured output, and recovery → [atuin.md](atuin.md).
 - Pane terminology and supporting-pane layout → [tuios.md](tuios.md).
 - Workmux worktrees and bundled skills → [workmux.md](workmux.md).
+- Host resource monitoring via the optional Glances MCP server → [glances.md](glances.md).
 - PowerShell background, `$PROFILE`, and *nix muscle memory → [powershell.md](powershell.md).

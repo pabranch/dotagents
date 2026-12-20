@@ -16,7 +16,8 @@ Prefer modern tools installed in the environment:
 Install and update CLI tools through the system package manager rather than letting applications download their own private copies.
 
 - **Windows:** prefer `scoop` (e.g., `scoop install fd ripgrep`); use `winget` for officially supported distributions where appropriate (e.g., Atuin).
-- **Linux (including WSL) and macOS:** use `brew` (e.g., `brew install fd ripgrep`).
+- **Linux (including WSL) and macOS:** use `brew` when the current packaged release is the default everywhere (including `bat`, `shfmt`, and `shellcheck`). Use [mise](mise.md) when versions may vary by project.
+- Record intentional Homebrew installs in a version-controlled Brewfile; comment on non-obvious entries. Keep Linuxbrew `gcc` installed on request for bottles with undeclared runtime dependencies, even when mise supplies the compiler on `PATH`. `brewed` lists explicit installs and casks; inclusion alone is not a reason to remove or migrate a package.
 
 Before removing an application's private copies of these tools (e.g., in `~/.config/pi/bin/`), verify compatible package-managed replacements are on `PATH` and the application can use them. Remove only replaceable copies so the managed versions take precedence.
 

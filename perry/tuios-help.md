@@ -22,6 +22,10 @@
 - **Behavior:** floats the focused pane centred at full height and width up to **120** cols (`--max-width`), recording its neighbour/side/ratio/rect under `~/.local/state/tuios-float-toggle/<pane-id>.json`. Toggling again re-tiles beside that neighbour via `move-window --beside` and nudges with `resize-window` to match the recorded rect. Treated as modal while floating; if the neighbour closed meanwhile, it warns and leaves the pane where the tiler inserts it.
 - **Gotcha:** exact floating geometry isn't exposed as a daemon verb, so the script uses a short-lived `tuios gui-bridge` client. Neighbouring panes may shift by 1 cell while floating and re-normalize on restore.
 
+## Dock
+
+- Battery indicator: `~/.config/dotfiles/tuios/dock/tuios-battery` paired with `[dock.custom.battery]` and `[dock.custom.battery-low]` in `config.toml` (each dock component has a fixed background).
+
 ## Config Path (macOS)
 
 - `~/.config/tuios` is a symlink to `~/Library/Application Support/tuios`, which is the directory tuios reads and watches.

@@ -34,6 +34,12 @@
 - Move focused pane and follow: `alt+shift+1`–`9`
 - Send focused pane without following: `ctrl+alt+1`–`9`
 
+## Automation-only shells
+
+- `id=$(tuios-agent-shell --name build)` splits below the current pane without changing focus; use `tuios run -w "$id" -- <command>` there. `--help` lists session, target, cwd and other options. Outside a pane it opens a new pane; `--new` does so explicitly. For another session, pass `-s` to both commands. Wait for the first prompt before `tuios run`.
+- The launcher skips Atuin's PTY proxy **only in the new shell**, retaining Atuin command history but losing proxy-based output capture there. Human/shared panes keep their normal proxy. Its `ATUIN_PTY_PROXY_FAILED` workaround relies on an internal Atuin flag; verify with `tuios doctor shell` after Atuin upgrades. The per-pane environment is not restored after a daemon restart.
+- One-shot commands need no shell workaround: `tuios new-window --wait -- <command>` returns their exit status.
+
 ## Agent workflow and runtime
 
 - **This Mac's daemon socket:** `XDG_RUNTIME_DIR` is `~/.tuios-runtime`; `~/.bashrc` sets it for new shells. If an agent's environment doesn't inherit it, prefix tuios commands with `XDG_RUNTIME_DIR="$HOME/.tuios-runtime"` so they reach the existing daemon instead of probing the old `/tmp` socket.

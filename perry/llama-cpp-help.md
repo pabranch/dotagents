@@ -1,7 +1,6 @@
 # llama.cpp help
 
 > **Read when:** using local GGUF models, Pi's `/llama` router, or troubleshooting CUDA on WSL.
-> **Write policy:** Update only when Perry explicitly asks. Prefer verified facts; mark untested tips and include them only when they prevent significant churn.
 
 ## Pi router
 

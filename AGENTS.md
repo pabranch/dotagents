@@ -6,6 +6,7 @@ The `~/.agents` directory contains agent-configuration settings. Cross-agent by 
 
 - Be concise. Be upfront.
 - Provide constructive feedback as appropriate.
+- Update `~/.agents/perry/*-help.md` as needed and report changes to Perry. Prefer verified facts; include untested tips only when they prevent significant churn, and mark them untested.
 
 ## Git
 

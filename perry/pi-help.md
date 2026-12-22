@@ -1,7 +1,6 @@
 # pi help
 
 > **Read when:** `pi.md` preferences aren't enough — context usage, model overrides, local commands, or session maintenance.
-> **Write policy:** Update only when Perry explicitly asks. Prefer verified facts; mark any untested tip as untested and include it only if it prevents real churn.
 
 ## Context Usage & Window Caps
 

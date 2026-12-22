@@ -1,7 +1,6 @@
 # mise help
 
 > **Read when:** selecting a locally built tool or troubleshooting a mise-managed llama.cpp installation.
-> **Write policy:** Update only when Perry explicitly asks. Prefer verified facts; mark untested tips and include them only when they prevent significant churn.
 
 ## Local tool builds
 

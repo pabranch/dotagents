@@ -1,7 +1,6 @@
 # tuios help
 
 > **Read when:** `tuios.md` preferences aren't enough — troubleshooting, keybindings, or config gotchas.
-> **Write policy:** Update only when Perry explicitly asks. Prefer verified facts; mark any untested tip as untested and include it only if it prevents real churn.
 
 ## Zoom & Calm Mode
 

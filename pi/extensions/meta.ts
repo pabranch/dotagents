@@ -5,9 +5,9 @@
  * active branch, creating a new branch there. Summarization of the
  * abandoned branch is disabled: /meta is for questions that are meta to
  * the current task (about the agent, its tooling, its instructions), and
- * the branch being left is not work that needs preserving. The new user
- * question is labeled, keeping the label on the meta branch rather than
- * on the response it branches from.
+ * the branch being left is not work that needs preserving. A non-LLM
+ * `meta` custom entry marks the branch point so the meta prompt itself
+ * is labeled once the agent settles (surviving `/reload` and restarts).
  *
  * Usage: /meta [question]
  *   /meta          → branch; you type the question next
@@ -16,23 +16,52 @@
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
+const META_ENTRY_TYPE = "meta";
+
+function textFromContent(content: string | Array<{ type: string; text?: string }>): string {
+	return typeof content === "string"
+		? content.trim()
+		: content
+				.filter((part): part is { type: "text"; text: string } => part.type === "text" && typeof part.text === "string")
+				.map((part) => part.text)
+				.join(" ")
+				.trim();
+}
+
 export default function (pi: ExtensionAPI) {
-	let awaitingMetaQuestion = false;
+	const labelFor = (text: string) => (text ? `meta: ${text}`.slice(0, 40) : "meta");
 
-	pi.on("message_end", (event, ctx) => {
-		if (!awaitingMetaQuestion || event.message.role !== "user") return;
-		awaitingMetaQuestion = false;
+	const labelPendingMeta = (ctx: {
+		sessionManager: {
+			getBranch: () => Array<{
+				id: string;
+				type: string;
+				customType?: string;
+				message?: { role: string; content: string | Array<{ type: string; text?: string }> };
+			}>;
+			getLabel: (id: string) => string | undefined;
+		};
+	}) => {
+		const branch = ctx.sessionManager.getBranch();
+		for (let i = 0; i < branch.length; i++) {
+			const marker = branch[i];
+			if (marker.type !== "custom" || marker.customType !== META_ENTRY_TYPE) continue;
 
-		const content = event.message.content;
-		const text = typeof content === "string"
-			? content.trim()
-			: content.filter((part) => part.type === "text").map((part) => part.text).join(" ").trim();
-		const label = text ? `meta: ${text}`.slice(0, 40) : "meta";
-		const entry = [...ctx.sessionManager.getBranch()].reverse().find(
-			(candidate) => candidate.type === "message" && candidate.message.role === "user",
-		);
-		if (entry) pi.setLabel(entry.id, label);
-	});
+			for (let j = i + 1; j < branch.length; j++) {
+				const entry = branch[j];
+				if (entry.type === "custom" && entry.customType === META_ENTRY_TYPE) break;
+				if (entry.type === "message" && entry.message?.role === "user") {
+					if (!ctx.sessionManager.getLabel(entry.id)) {
+						pi.setLabel(entry.id, labelFor(textFromContent(entry.message.content)));
+					}
+					break;
+				}
+			}
+		}
+	};
+
+	pi.on("session_start", (_event, ctx) => { labelPendingMeta(ctx); });
+	pi.on("agent_settled", (_event, ctx) => { labelPendingMeta(ctx); });
 
 	pi.registerCommand("meta", {
 		description: "Branch from the last assistant response (no summary) for a meta question",
@@ -57,8 +86,8 @@ export default function (pi: ExtensionAPI) {
 				ctx.ui.notify("/meta: branch cancelled", "warning");
 				return;
 			}
+			pi.appendEntry(META_ENTRY_TYPE, question ? { targetId, question } : { targetId });
 			ctx.ui.notify("/meta: using the last response as the branch point", "info");
-			awaitingMetaQuestion = true;
 			if (question) {
 				pi.sendUserMessage(question);
 			}

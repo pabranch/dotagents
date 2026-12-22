@@ -23,3 +23,9 @@ Expand the extension to fetch current pricing from the OpenRouter models API (e.
 - Surface the cache age somewhere (status/footer or a one-time notice) so stale data is visible.
 - The repair skill (`~/.config/pi/skills/openrouter-cost-fix/`) should read the same cache so
   historical repricing and live pricing agree.
+
+## Revisit the global fnox `env = "exec"` default
+
+`~/.config/fnox/config.toml` sets top-level `env = "exec"`, matching `perry/mise.md`: secrets reach
+`fnox exec` and `fnox get`, but not `fnox activate` or a plain `fnox export`. Decide whether to keep
+that default. If it changes, update the secrets guidance in `perry/mise.md` and `AGENTS.md` too.
